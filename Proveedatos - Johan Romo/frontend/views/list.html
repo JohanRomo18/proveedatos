@@ -1,0 +1,66 @@
+<div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-users text-primary mr-2"></i> Directorio de Empleados</h4>
+        <a href="#!/agregar" class="btn btn-primary shadow-sm"><i class="fas fa-plus"></i> Nuevo Empleado</a>
+    </div>
+    <div class="card-body">
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="input-group shadow-sm border-0 rounded">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0"><i class="fas fa-search text-muted-custom"></i></span>
+                    </div>
+                    <input type="text" class="form-control border-left-0 pl-0" placeholder="Buscar por nombre, cédula..." ng-model="vm.busqueda">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>Cédula</th>
+                        <th>Prov. Residencia</th>
+                        <th>Cargo</th>
+                        <th>Email</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="e in vm.empleados | filter:vm.busqueda" ng-click="vm.editarEmpleado(e.id)">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-placeholder mr-3">
+                                    {{ e.nombres.charAt(0) }}{{ e.apellidos.charAt(0) }}
+                                </div>
+                                <div class="font-weight-bold">{{ e.nombres }}</div>
+                            </div>
+                        </td>
+                        <td>{{ e.apellidos }}</td>
+                        <td>{{ e.cedula }}</td>
+                        <td><span class="badge badge-light p-2">{{ e.nombre_provincia_residencia }}</span></td>
+                        <td>{{ e.cargo }}</td>
+                        <td><a href="mailto:{{ e.email }}" ng-click="$event.stopPropagation()">{{ e.email }}</a></td>
+                        <td class="text-center action-btns">
+                            <button class="btn btn-outline-primary btn-sm rounded-circle mr-1" ng-click="vm.editarEmpleado(e.id); $event.stopPropagation();" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm rounded-circle" ng-click="vm.eliminarEmpleado(e.id); $event.stopPropagation();" title="Eliminar">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr ng-if="vm.empleados.length === 0 || (vm.empleados | filter:vm.busqueda).length === 0">
+                        <td colspan="7" class="text-center py-5 text-muted-custom">
+                            <i class="fas fa-folder-open fa-3x mb-3"></i>
+                            <p>No se encontraron empleados registrados.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

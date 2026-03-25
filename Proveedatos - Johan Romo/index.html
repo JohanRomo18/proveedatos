@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="employeeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP - Gestión de Empleados</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="frontend/assets/css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3 class="sidebar-brand">
+                <i class="fas fa-cubes mr-2"></i> ERP Proveedatos
+            </h3>
+            <button type="button" id="sidebarCollapse" class="btn btn-link">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <ul class="list-unstyled components">
+            <li class="active">
+                <a href="#!/dashboard">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    Panel de Control
+                </a>
+            </li>
+            <li>
+                <a href="#!/">
+                    <i class="fas fa-users mr-3"></i>
+                    Directorio de Empleados
+                </a>
+            </li>
+            <li>
+                <a href="#!/agregar">
+                    <i class="fas fa-user-plus mr-3"></i>
+                    Agregar Empleado
+                </a>
+            </li>
+            <li>
+                <a href="#!/reporte">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Reporte General
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle fa-2x text-muted"></i>
+                <div class="user-details">
+                    <div class="user-name">Administrador</div>
+                    <div class="user-role">Sistema ERP</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content" class="content">
+        <div class="container-fluid">
+            <div ng-view></div>
+        </div>
+    </div>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- App JS -->
+    <script src="frontend/app/app.js"></script>
+
+    <script>
+        // Sidebar toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
+            const sidebar = document.getElementById('sidebar');
+            const content = document.getElementById('content');
+            
+            if (sidebarCollapse) {
+                sidebarCollapse.addEventListener('click', function() {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    // Mobile handling
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.toggle('active');
+                    }
+                });
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

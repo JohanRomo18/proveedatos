@@ -1,0 +1,153 @@
+<div class="card mt-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-chart-bar text-primary mr-2"></i> Reporte General de Empleados</h4>
+        <button class="btn btn-outline-success btn-sm shadow-sm" onclick="window.print()"><i class="fas fa-print"></i> Imprimir</button>
+    </div>
+    <div class="card-body">
+        
+        <div class="row mb-4 d-print-none">
+            <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Filtrar reporte..." ng-model="vm.busqueda">
+            </div>
+            <div class="col-md-8 text-right text-muted-custom pt-2">
+                <small><i class="fas fa-info-circle"></i> Haga clic en los encabezados de la tabla para ordenar los registros.</small>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover mt-3" style="font-size: 0.9rem;">
+                <thead class="thead-light pr-2 border-top-0 border-left-0 border-right-0">
+                    <tr>
+                        <th class="sortable-header text-center" ng-click="vm.ordenarDatos('id')" style="width: 60px;">
+                            ID <i ng-class="vm.obtenerClaseOrden('id')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('nombres')">
+                            Nombres <i ng-class="vm.obtenerClaseOrden('nombres')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('apellidos')">
+                            Apellidos <i ng-class="vm.obtenerClaseOrden('apellidos')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('cedula')" style="width: 120px;">
+                            Cédula <i ng-class="vm.obtenerClaseOrden('cedula')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('fecha_nacimiento')" style="width: 110px;">
+                            F. Nacimiento <i ng-class="vm.obtenerClaseOrden('fecha_nacimiento')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('email')">
+                            Email <i ng-class="vm.obtenerClaseOrden('email')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('nombre_provincia_residencia')" style="width: 130px;">
+                            Prov. Residencia <i ng-class="vm.obtenerClaseOrden('nombre_provincia_residencia')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('fecha_ingreso')" style="width: 110px;">
+                            F. Ingreso <i ng-class="vm.obtenerClaseOrden('fecha_ingreso')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('cargo')">
+                            Cargo <i ng-class="vm.obtenerClaseOrden('cargo')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('departamento')">
+                            Departamento <i ng-class="vm.obtenerClaseOrden('departamento')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('nombre_provincia_trabajo')" style="width: 130px;">
+                            Prov. Trabajo <i ng-class="vm.obtenerClaseOrden('nombre_provincia_trabajo')"></i>
+                        </th>
+                        <th class="sortable-header text-right" ng-click="vm.ordenarDatos('sueldo')" style="width: 100px;">
+                            Sueldo <i ng-class="vm.obtenerClaseOrden('sueldo')"></i>
+                        </th>
+                        <th class="sortable-header text-center" ng-click="vm.ordenarDatos('jornada_parcial')" style="width: 90px;">
+                            Jornada <i ng-class="vm.obtenerClaseOrden('jornada_parcial')"></i>
+                        </th>
+                        <th class="sortable-header" ng-click="vm.ordenarDatos('fecha_creacion')" style="width: 110px;">
+                            F. Registro <i ng-class="vm.obtenerClaseOrden('fecha_creacion')"></i>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="e in vm.empleados | orderBy:vm.ordenarPor:vm.ordenReverso | filter:vm.busqueda">
+                        <td class="text-muted-custom font-weight-bold text-center">#{{ e.id }}</td>
+                        <td>{{ e.nombres }}</td>
+                        <td>{{ e.apellidos }}</td>
+                        <td>{{ e.cedula }}</td>
+                        <td class="text-muted-custom small">{{ vm.formatearFecha(e.fecha_nacimiento) }}</td>
+                        <td class="text-truncate" style="max-width: 200px;" title="{{ e.email }}">{{ e.email }}</td>
+                        <td>{{ e.nombre_provincia_residencia }}</td>
+                        <td class="text-muted-custom small">{{ vm.formatearFecha(e.fecha_ingreso) }}</td>
+                        <td>{{ e.cargo }}</td>
+                        <td>{{ e.departamento }}</td>
+                        <td>{{ e.nombre_provincia_trabajo }}</td>
+                        <td class="text-right">{{ e.sueldo | currency:'$' }}</td>
+                        <td class="text-center">
+                            <span class="badge" ng-class="e.jornada_parcial ? 'badge-warning' : 'badge-success'">
+                                {{ e.jornada_parcial ? 'Parcial' : 'Completa' }}
+                            </span>
+                        </td>
+                        <td class="text-muted-custom small">{{ vm.formatearFecha(e.fecha_creacion) }}</td>
+                    </tr>
+                    <tr ng-if="vm.empleados.length === 0 || (vm.empleados | filter:vm.busqueda).length === 0">
+                        <td colspan="14" class="text-center py-4 text-muted-custom">
+                            No hay datos para mostrar en el reporte.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="row mt-4 d-print-none border-top pt-3">
+            <div class="col-12 text-center text-muted-custom small">
+                Total de registros: <strong>{{ (vm.empleados | filter:vm.busqueda).length }}</strong> empleados en la vista actual.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .sortable-header {
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+        transition: background-color 0.2s ease;
+    }
+    
+    .sortable-header:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .sortable-header i {
+        margin-left: 5px;
+        opacity: 0.5;
+        transition: opacity 0.2s ease;
+    }
+    
+    .sortable-header i.active {
+        opacity: 1;
+        color: #007bff;
+    }
+    
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    @media print {
+        .d-print-none {
+            display: none !important;
+        }
+        .card {
+            border: none;
+            box-shadow: none;
+        }
+        .navbar {
+            display: none;
+        }
+        body {
+            background-color: white;
+        }
+        .sortable-header {
+            background-color: transparent !important;
+        }
+        .sortable-header i {
+            display: none;
+        }
+    }
+</style>

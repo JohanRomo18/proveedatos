@@ -1,0 +1,291 @@
+<div class="dashboard-container">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h2 class="dashboard-title">
+            <i class="fas fa-tachometer-alt text-primary mr-3"></i>
+            Panel de Control
+        </h2>
+        <p class="dashboard-subtitle">Resumen general del sistema de gestión de empleados</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card dashboard-card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Empleados
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ vm.estadisticas.totalEmpleados || 0 }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card dashboard-card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Provincias Representadas
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ vm.estadisticas.totalProvincias || 0 }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-map-marked-alt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card dashboard-card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Jornada Completa
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ vm.estadisticas.jornadaCompleta || 0 }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card dashboard-card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Jornada Parcial
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                {{ vm.estadisticas.jornadaParcial || 0 }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-business-time fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Statistics -->
+    <div class="row mb-4">
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Distribución por Departamento</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-area">
+                        <div ng-if="vm.estadisticas.departamentos.length > 0">
+                            <div ng-repeat="dept in vm.estadisticas.departamentos" class="dept-item mb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="dept-name">{{ dept.nombre }}</span>
+                                    <span class="badge badge-primary">{{ dept.cantidad }}</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" 
+                                         style="width: {{ (dept.cantidad / vm.estadisticas.totalEmpleados) * 100 }}%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="vm.estadisticas.departamentos.length === 0" class="text-center text-muted">
+                            No hay datos de departamentos
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Información General</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="stat-item mb-3">
+                                <div class="stat-label">Promedio de Sueldo</div>
+                                <div class="stat-value">{{ vm.estadisticas.promedioSueldo | currency:'$' }}</div>
+                            </div>
+                            <div class="stat-item mb-3">
+                                <div class="stat-label">Sueldo Más Alto</div>
+                                <div class="stat-value">{{ vm.estadisticas.maxSueldo | currency:'$' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-item mb-3">
+                                <div class="stat-label">Sueldo Más Bajo</div>
+                                <div class="stat-value">{{ vm.estadisticas.minSueldo | currency:'$' }}</div>
+                            </div>
+                            <div class="stat-item mb-3">
+                                <div class="stat-label">Total en Nómina</div>
+                                <div class="stat-value">{{ vm.estadisticas.totalNomina | currency:'$' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Employees -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Empleados Recientes</h6>
+                    <a href="#!/" class="btn btn-sm btn-primary">Ver Todos</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Cédula</th>
+                                    <th>Cargo</th>
+                                    <th>Departamento</th>
+                                    <th>F. Ingreso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="emp in vm.empleadosRecientes | limitTo:5">
+                                    <td>{{ emp.nombres }} {{ emp.apellidos }}</td>
+                                    <td>{{ emp.cedula }}</td>
+                                    <td>{{ emp.cargo }}</td>
+                                    <td>{{ emp.departamento }}</td>
+                                    <td class="text-muted small">{{ vm.formatearFecha(emp.fecha_ingreso) }}</td>
+                                </tr>
+                                <tr ng-if="vm.empleadosRecientes.length === 0">
+                                    <td colspan="5" class="text-center text-muted">No hay empleados registrados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        padding: 0;
+    }
+
+    .dashboard-header {
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-title {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .dashboard-subtitle {
+        color: #64748b;
+        margin-bottom: 0;
+    }
+
+    .dashboard-card {
+        border-left: 0.25rem solid !important;
+        transition: transform 0.2s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .border-left-primary {
+        border-left-color: #3b82f6 !important;
+    }
+
+    .border-left-success {
+        border-left-color: #10b981 !important;
+    }
+
+    .border-left-info {
+        border-left-color: #06b6d4 !important;
+    }
+
+    .border-left-warning {
+        border-left-color: #f59e0b !important;
+    }
+
+    .text-xs {
+        font-size: 0.75rem;
+    }
+
+    .dept-item {
+        padding: 0.5rem 0;
+    }
+
+    .dept-name {
+        font-weight: 500;
+        color: #475569;
+    }
+
+    .stat-item {
+        padding: 0.75rem;
+        background-color: #f8fafc;
+        border-radius: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .progress {
+        height: 0.5rem;
+        margin-top: 0.25rem;
+    }
+
+    .progress-bar {
+        background-color: #3b82f6;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+        
+        .stat-item {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
